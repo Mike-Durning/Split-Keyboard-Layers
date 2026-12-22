@@ -9,6 +9,34 @@
 
 [Firmware and setup](firmware/kyria-i/README.md#downloads) · [Melee controls](firmware/kyria-i/MELEE.md#physical-controls) · [Stock comparison and latency](firmware/kyria-i/COMPARISON.md) · [Build from source](firmware/kyria-i/BUILD.md)
 
+### Original Vial Full vs Kyria I
+
+The original firmware used **one of the two RP2040 cores on each half**. Core 0 scanned the keys and handled communication between halves, lighting and displays. The next scan had to wait for that work to finish. In the rapid-input test, [split communication took 64% of the USB half’s loop time](firmware/kyria-i/COMPARISON.md#how-the-two-cores-are-used).
+
+**Kyria I uses both cores on each half.** Core 1 scans the keys every 125 µs, filters switch bounce and queues changes. Core 0 handles QMK, the split link, the displays and USB. Both halves reached 8,000 scans/s without overclocking or changing the 1 ms USB keyboard polling interval.
+
+| Performance per half | Original Vial Full | Kyria I |
+|---|---:|---:|
+| Cores used | 1 of 2 | **2 of 2** |
+| USB half · scans per second | 1,399 | **8,000** |
+| Remote half · scans per second | 2,495 | **8,000** |
+| USB half · mean time between scans | 715 µs | **125 µs** |
+| Remote half · mean time between scans | 401 µs | **125 µs** |
+
+Kyria I recorded **5.7× as many scans per second on the USB half** and **3.2× as many on the remote half**. The stock-derived diagnostic build ran rapid typing with USB on the right. Kyria I ran Melee with USB on the left and missed no scans in 16 seconds. The ratios compare scan rates across those two sessions.
+
+### Input latency
+
+In a [replay of the two firmware images](firmware/kyria-i/COMPARISON.md#matched-firmware-replay), the original waited **4.125–5.000 ms** after first detecting a clean press. A second key could restart that wait. Kyria I accepts the initial press on its first sample, then ignores bounce on that key for 5 ms. This can extend very short taps.
+
+| Latency measurement | Original Vial Full | Kyria I |
+|---|---|---|
+| Added press debounce, replay mean | 4.56 ms | **0 ms** in Keyboard and Melee |
+| Added release debounce after a 10 ms hold, replay mean | 4.56 ms | 5 ms in Keyboard, **0 ms** in Melee |
+| Left press / release to Windows recorder | Unmeasured | **0.813 / 0.832 ms** |
+| Right press / release to Windows recorder | Unmeasured | **1.324 / 1.169 ms** |
+
+The [Windows measurements](firmware/kyria-i/COMPARISON.md#kyria-i-melee-with-usb-on-the-left) cover 20 taps per hand in Melee on the High performance power plan. Timing starts at the end of the scan that detected the input and ends when the recorder updates. Right-hand inputs traveled over the split cable. Left presses averaged **0.736 ms** excluding the first press. Stock had no equivalent recording, so the total latency improvement remains unmeasured.
 
 ## Putting it Together
 1. Soldering for the first time

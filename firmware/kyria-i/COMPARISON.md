@@ -26,7 +26,22 @@ The clean press averaged **4.5625 ms** of stock filtering over the eight phases.
 
 ## On the keyboard
 
-In an earlier **stock-derived diagnostic build**, 30 rapid-input windows averaged 1,399 scans/s on the USB half and 2,495 on the remote half, with USB on the right. In the Kyria I run below, each half completed **128,000 scans in 16 seconds** with a maximum interval of 125 µs. The firmware, instrumentation, workloads and USB side differed. Scan rates describe matrix sampling only.
+### How the two cores are used
+
+Each half has its own dual-core RP2040. The original Vial Full build ran keyboard work on **Core 0 only**. The [stock board configuration](https://github.com/vial-kb/vial-qmk/blob/dd43959ae5c08d8a28d38a1acf7b04e86b14a344/platforms/chibios/boards/QMK_PM2040/configs/mcuconf.h#L36) disables automatic Core 1 startup. The byte-identical stock rebuild had no separate scanner launch. Scanning shared a loop with split communication, lighting and display updates. During rapid input, the USB half spent an average of **459.50 µs of each 714.87 µs loop** in split communication. This accounts for 64.3% of elapsed loop time. The diagnostic did not measure CPU utilization or one-way cable latency.
+
+Kyria I [starts Core 1 explicitly](board/startup.c) on both halves. The [scanner](scan/scanner.c) reads the local keys and queues accepted changes for [Core 0](board/qmk.c). Core 0 can service the split link and displays without scheduling each scan. Kyria I also changes debounce, split transport and display handling and disables lighting. These measurements cannot isolate the contribution of Core 1 alone.
+
+### Scan rates and intervals
+
+| Half and workload | Mean scans/s | Mean interval | Longest observed interval |
+|---|---:|---:|---:|
+| Stock diagnostic B · USB right, rapid typing | 1,399.1 | 714.87 µs | 21,271 µs |
+| Stock diagnostic B · remote left, rapid typing | 2,494.8 | 400.86 µs | 50,654 µs |
+| Kyria I · USB left, Melee | 8,000 | 125 µs | 125 µs |
+| Kyria I · remote right, Melee | 8,000 | 125 µs | 125 µs |
+
+The stock-derived diagnostic recorded 30 one-second windows per half. The table averages the window means and reports the largest interval recorded on each half. In the Kyria I run below, each half completed **128,000 scans in 16 seconds** with zero missed scans. The workloads, instrumentation and USB side differed. A long interval shows a gap between scans. It does not establish how long an individual key waited.
 
 ### Kyria I Melee with USB on the left
 

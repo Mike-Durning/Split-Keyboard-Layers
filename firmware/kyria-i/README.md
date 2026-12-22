@@ -34,6 +34,20 @@ See [all 24 assignments](MELEE.md) for the analog modifiers, shield pressures an
 
 The [original Vial Full UF2](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-Stock.uf2) restores the stock keyboard and its lighting driver. Check that the board is suitable for that driver, especially after LED removal. Use the installation steps above with the stock file on **both** controllers. It has no Melee mode. Retain your Vial backup in case you need to restore the layout.
 
+## Performance compared with stock
+
+Original Vial Full used **one core per Elite-Pi** for scanning and the rest of the keyboard work. Kyria I dedicates Core 1 to scanning and debounce while Core 0 handles QMK, the split link, displays and USB. Both builds use a 1 ms USB keyboard polling interval.
+
+| Measurement | Original Vial Full | Kyria I |
+|---|---:|---:|
+| USB half · scans/s | 1,399 | **8,000** |
+| Remote half · scans/s | 2,495 | **8,000** |
+| Clean press · added debounce in replay | 4.56 ms average | **0 ms** |
+| Left press · detecting scan to Windows recorder | Unmeasured | **0.813 ms** |
+| Right press · detecting scan to Windows recorder | Unmeasured | **1.324 ms** |
+
+The stock-derived diagnostic ran rapid typing with USB on the right. The Kyria I Melee recording used USB on the left and Windows High performance. The press means include all 20 presses per hand. Immediate acceptance in the replay removes the debounce wait. A matched hardware measurement of the total improvement is still missing.
+
 ## Results and development
 
 - [Stock comparison and measured latency](COMPARISON.md) separates switch filtering in emulation from physical Melee results.
