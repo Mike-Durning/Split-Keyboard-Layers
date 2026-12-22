@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": 1,
+  "name": "Melee",
+  "behavior": {"reactivate": true},
+  "labels": {
+    "primary": "A", "special": "B", "jump": "X", "jump_alt": "Y", "grab": "Z",
+    "trigger_left": "L", "trigger_right": "R", "trigger_light": "Light shield",
+    "trigger_mid": "Mid shield", "secondary_left": "C-left", "secondary_up": "C-up",
+    "secondary_right": "C-right", "secondary_down": "C-down"
+  }
+}

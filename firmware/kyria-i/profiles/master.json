@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "default_game": 1,
+  "roles": {
+    "move_left":  {"position": [1,4], "output": "x-"},
+    "move_down":  {"position": [1,3], "output": "y+"},
+    "move_right": {"position": [1,2], "output": "x+"},
+    "move_up":    {"position": [5,5], "output": "y-"},
+    "trigger_left":  {"position": [1,5], "output": "left_trigger"},
+    "modifier_x": {"position": [3,1], "output": "mod_x"},
+    "modifier_y": {"position": [3,5], "output": "mod_y"},
+    "trigger_right": {"position": [4,2], "output": "right_trigger"},
+    "jump_alt": {"position": [4,3], "output": 3},
+    "trigger_light": {"position": [4,4], "output": "light"},
+    "trigger_mid": {"position": [4,5], "output": "mid"},
+    "special": {"position": [5,2], "output": 1},
+    "jump":    {"position": [5,3], "output": 2},
+    "grab":    {"position": [5,4], "output": 4},
+    "primary": {"position": [7,5], "output": 0},
+    "secondary_left":  {"position": [6,0], "output": "cx-"},
+    "secondary_up":    {"position": [7,3], "output": "cy-"},
+    "secondary_right": {"position": [7,1], "output": "cx+"},
+    "secondary_down":  {"position": [7,0], "output": "cy+"},
+    "start":      {"position": [0,6], "output": 7},
+    "dpad_left":  {"position": [0,5], "output": 8},
+    "dpad_down":  {"position": [0,4], "output": 9},
+    "dpad_up":    {"position": [0,3], "output": 10},
+    "dpad_right": {"position": [0,2], "output": 11}
+  },
+  "behavior": {
+    "reactivate": false, "press_ms": 5, "release_ms": 5,
+    "x": 127, "y": 127, "mod_x_x": 84, "mod_x_y": 43,
+    "mod_y_x": 43, "mod_y_y": 84, "both_x": 64, "both_y": 64,
+    "light": 24, "mid": 47
+  },
+  "exceptions": {}
+}

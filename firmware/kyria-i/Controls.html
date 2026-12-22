@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyria I • Physical controls</title>
+<style>
+:root{--foreground:#132b3e;--background:#fff;--muted-foreground:#4b6172;--font-sans:"Segoe UI",Arial;
+--viz-series-1:#228ed3;--viz-series-2:#9e7cce;--viz-series-3:#23b791;--viz-series-4:#ee9641;--viz-series-5:#dc7690;--viz-series-6:#c9b137}
+*{box-sizing:border-box}
+body{max-width:1460px;margin:0 auto;padding:clamp(16px,4vw,58px);color:var(--foreground);background:#f6f8fa;font:16px/1.45 var(--font-sans),sans-serif}
+h1,h3,p{margin:0}h1{font-size:clamp(27px,3vw,42px);letter-spacing:-.04em}
+small{font-weight:650;letter-spacing:.12em;color:#006659}
+p,.text-muted{color:#4b6172}.text-small{font-size:14px}
+#kyria-melee-pair{margin:24px 0;padding:clamp(15px,2vw,38px);border:1px solid #dbe2e6;border-radius:16px;background:#fff}
+hr{border:none;border-top:1px solid #e0e6eb;margin:22px 0}
+.viz-controls,.form-label,.form-switch{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.viz-controls{gap:16px}select{font:inherit;border:1px solid #b4c4cc;padding:6px 12px;border-radius:7px;background:white;color:inherit}
+input{accent-color:#006659;width:18px;height:18px}.cursor-interaction,.form-switch{cursor:pointer}
+.km-result{font-weight:650;font-size:18px}
+#kyria-melee-pair .km-tools .km-touch.form-label{display:flex}
+@media(max-width:520px){#kyria-melee-pair .km-cap[data-fit] .km-glyph{font-size:.82em}}
+</style></head><body>
+<small>KYRIA I · GAMING MODE &nbsp; / &nbsp; INPUT MAP</small>
+<h1>Physical controls</h1>
+<p>Choose any colored control to see its location and joystick output. Coordinates start at zero.</p>
+<div id="kyria-melee-pair">
+  <div class="km-pair">
+    <section aria-labelledby="km-k-title">
+      <div class="km-caption">
+        <h3 id="km-k-title">Kyria 3.1</h3>
+        <span class="text-muted text-small">50 switches · 24 assigned</span>
+      </div>
+      <div class="km-holder">
+        <div class="km-case km-kyria" role="group" aria-label="Dedicated Gaming Mode for the Kyria 3.1">
+          <svg class="km-plate" aria-hidden="true">
+            <defs>
+              <path id="km-side" d="M-15 106 Q-15 85 4 85 H120 Q141 85 158 77 L282 17 Q299 8 318 8 H390 L589 35 H717 Q747 35 747 65 V319 Q747 341 766 358 L831 425 Q855 449 833 471 L716 592 Q698 611 677 593 Q567 481 447 466 Q418 463 246 463 Q232 463 232 450 V432 Q232 416 214 416 H8 Q-15 416 -15 392 Z"/>
+            </defs>
+            <g class="km-drawing">
+              <g class="km-wing" transform="translate(30 3)">
+                <use href="#km-side" y="7" class="km-base"/>
+                <use href="#km-side" class="km-shell"/>
+                <g class="km-screen">
+                  <rect x="611" y="54" width="120" height="251" rx="12" class="km-base"/>
+                  <rect x="621" y="113" width="100" height="93" rx="7" class="km-glass"/>
+                  <path d="M639 138 H702 M639 159 H684 M639 180 H697" class="km-pixel" stroke-width="6"/>
+                  <circle cx="635" cy="77" r="6" class="km-screw"/><circle cx="706" cy="281" r="6" class="km-screw"/>
+                  <path d="M637 236 H702 M637 250 H680" class="km-wire" stroke-width="4"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="km-b-title">
+      <div class="km-caption">
+        <h3 id="km-b-title">B0XX</h3>
+        <span class="text-muted text-small">20 buttons · Gaming Mode</span>
+      </div>
+      <div class="km-holder">
+        <div class="km-case km-box" role="group" aria-label="B0XX reference layout">
+          <svg class="km-plate" aria-hidden="true">
+            <g class="km-drawing">
+              <rect x="5" y="14" width="1250" height="624" rx="23" class="km-base"/>
+              <rect x="5" y="5" width="1250" height="624" rx="23" class="km-shell"/>
+              <rect x="16" y="16" width="1228" height="602" rx="15" class="km-rule"/>
+              <g transform="translate(66 516)" class="km-wire" fill="none" stroke-width="7" stroke-linejoin="round">
+                <path d="M0 16 L27 1 L54 16 V47 L27 62 L0 47 Z M0 16 L27 33 L54 16 M27 33 V62"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="km-key text-small" aria-label="Control colors"></div>
+  <hr>
+  <div class="km-tools">
+    <div class="km-info" aria-live="polite" aria-atomic="true">
+      <span class="km-swatch" aria-hidden="true"></span>
+      <div>
+        <div class="km-result"></div>
+        <div class="km-meta text-small text-muted"></div>
+      </div>
+    </div>
+    <div class="viz-controls">
+      <label class="form-label km-touch">Control
+        <select aria-label="Highlighted control" class="form-select"></select>
+      </label>
+      <label class="form-check form-switch">
+        <input class="form-check-input" type="checkbox">
+        <span class="form-check-label">Show row and column</span>
+      </label>
+    </div>
+  </div>
+</div>
+<style>
+#kyria-melee-pair {
+  container-type:inline-size;
+  --km-edge:color-mix(in srgb,var(--foreground) 40%,var(--background));
+  --km-rule:color-mix(in srgb,var(--foreground) 17%,var(--background));
+  --km-neutral:color-mix(in srgb,var(--foreground) 6%,var(--background));
+  color:var(--foreground);
+}
+#kyria-melee-pair .km-pair {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3cqi,36px)}
+#kyria-melee-pair section {display:flex;flex-direction:column;min-width:0}
+#kyria-melee-pair .km-caption {display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap;padding:0 0 12px 2px}
+#kyria-melee-pair .km-holder {display:flex;align-items:center;flex:1}
+#kyria-melee-pair .km-case {position:relative;display:block;width:100%;isolation:isolate}
+#kyria-melee-pair .km-kyria {aspect-ratio:1760 / 628}
+#kyria-melee-pair .km-box {aspect-ratio:1260 / 645}
+#kyria-melee-pair .km-plate {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#kyria-melee-pair .km-shell, #kyria-melee-pair .km-base, #kyria-melee-pair .km-rule {
+  vector-effect:non-scaling-stroke;stroke-width:1;stroke:var(--km-edge);
+}
+#kyria-melee-pair .km-shell {fill:var(--km-neutral)}
+#kyria-melee-pair .km-base {fill:var(--km-rule)}
+#kyria-melee-pair .km-rule {fill:none;stroke:var(--km-rule)}
+#kyria-melee-pair .km-wire {stroke:var(--km-edge)}
+#kyria-melee-pair .km-glass {fill:color-mix(in srgb,var(--foreground) 80%,var(--background))}
+#kyria-melee-pair .km-pixel {stroke:var(--background)}
+#kyria-melee-pair .km-screw {fill:var(--km-edge)}
+#kyria-melee-pair .km-cap {
+  appearance:none; position:absolute;display:grid;place-items:center;
+  margin:0;border:0;padding:0;line-height:1;user-select:none;
+  transform:translate(-50%,-50%) rotate(var(--a));
+  border-radius:19%;background:color-mix(in srgb,var(--tone) 70%,var(--foreground));
+  color:var(--foreground);font-family:var(--font-sans),sans-serif;
+  font-weight:600;font-size:var(--letter);white-space:nowrap;
+}
+#kyria-melee-pair .km-cap::before {
+  content:"";position:absolute;inset:1px 1px max(1.6px,9%) 1px;
+  background:color-mix(in srgb,var(--tone) 39%,var(--background));
+  border-radius:inherit;
+}
+#kyria-melee-pair .km-cap.km-idle {background:var(--km-edge);color:var(--muted-foreground);font-weight:500}
+#kyria-melee-pair .km-idle::before {background:var(--background)}
+#kyria-melee-pair .km-box .km-cap {border-radius:50%}
+#kyria-melee-pair .km-box .km-cap::before {inset:8%;box-shadow:0 -1.5px 0 color-mix(in srgb,var(--tone) 65%,var(--background)) inset}
+#kyria-melee-pair .km-glyph {display:inline-block;position:relative;transform:rotate(calc(-1 * var(--a))) translateY(-.04em);line-height:1;letter-spacing:-.025em}
+#kyria-melee-pair .km-cap[data-arrow] .km-glyph {font-size:1.25em}
+#kyria-melee-pair .km-cap[data-fit] .km-glyph {transform:rotate(calc(-1 * var(--a))) translateY(-.04em) scaleX(.83)}
+#kyria-melee-pair .km-cap[aria-pressed=true] {z-index:1;background:var(--foreground);box-shadow:0 0 0 1.4px var(--foreground)}
+#kyria-melee-pair .km-cap[aria-pressed=true]::before {background:var(--foreground);box-shadow:none}
+#kyria-melee-pair .km-cap[aria-pressed=true] .km-glyph {color:var(--background)}
+#kyria-melee-pair .km-cap[aria-pressed=true]::after {
+  position:absolute;content:"";height:2px;width:31%;background:var(--tone);border-radius:2px;top:50%;transform:rotate(calc(-1 * var(--a))) translateY(calc(var(--letter) * .55));
+}
+@media (hover:hover) {
+  #kyria-melee-pair button.km-cap:hover {box-shadow:0 0 0 1.5px var(--foreground);z-index:2}
+}
+#kyria-melee-pair .km-key {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 17px;margin-top:18px}
+#kyria-melee-pair .km-legend {display:inline-flex;align-items:center;gap:6px}
+#kyria-melee-pair .km-swatch {display:inline-block;width:11px;height:11px;flex-shrink:0;border-radius:3px;background:color-mix(in srgb,var(--tone) 62%,var(--background));border:1px solid color-mix(in srgb,var(--tone) 78%,var(--foreground))}
+#kyria-melee-pair .km-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px}
+#kyria-melee-pair .km-info {display:flex;align-items:center;gap:10px}
+#kyria-melee-pair .km-result {font-weight:500}
+#kyria-melee-pair .km-meta {margin-top:3px}
+#kyria-melee-pair .km-tools .km-touch {display:none}
+@media (pointer:coarse) {
+  #kyria-melee-pair .km-tools .km-touch {display:flex}
+}
+@container (max-width:675px) {
+  #kyria-melee-pair .km-pair {grid-template-columns:1fr;gap:20px}
+  #kyria-melee-pair .km-box {max-width:510px;margin-inline:auto}
+  #kyria-melee-pair .km-caption {padding-bottom:6px}
+  #kyria-melee-pair .km-key {justify-content:flex-start;gap:6px 13px;margin-top:13px}
+}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('kyria-melee-pair');
+  const kyria = root.querySelector('.km-kyria'), box = root.querySelector('.km-box');
+  const leftWing = kyria.querySelector('.km-wing');
+  const rightWing = leftWing.cloneNode(true);
+  rightWing.setAttribute('transform','translate(1730 3) scale(-1 1)');
+  leftWing.after(rightWing);
+  const toggle = root.querySelector('input'), menu = root.querySelector('select');
+  const categories = ['Movement','C-stick','Actions','Shield','Modifiers','D-pad / Start','26 spare'];
+  const tone = i => i === 6 ? 'var(--km-rule)' : 'var(--viz-series-' + (i + 1) + ')';
+  const make = (parent, tag, cls) => {
+    const node = document.createElement(tag);
+    node.className = cls;
+    parent.append(node);
+    return node;
+  };
+  categories.forEach((title, i) => {
+    const el = make(root.querySelector('.km-key'),'span','km-legend');
+    el.style.setProperty('--tone',tone(i));
+    make(el,'span','km-swatch');
+    el.append(title);
+  });
+  // Kyria position, printed action, group, action name, hand, B0XX center.
+  const controls = [
+    [14,'←',0,'Left','Left ring finger',212,191],
+    [15,'↓',0,'Down','Left middle finger',300,181],
+    [16,'→',0,'Right','Left index finger',380,217],
+    [22,'↑',0,'Up','Right pinky',1116,239],
+    [32,'C←',1,'C-stick left','Right thumb',778,377],
+    [33,'C↑',1,'C-stick up','Right thumb',847,329],
+    [47,'C→',1,'C-stick right','Right thumb',917,377],
+    [45,'C↓',1,'C-stick down','Right thumb',778,473],
+    [46,'A',2,'Attack','Right thumb',847,425],
+    [19,'B',2,'Special','Right index finger',868,217],
+    [20,'X',2,'Jump with X','Right middle finger',948,180],
+    [8,'Y',2,'Jump with Y','Right middle finger',948,97],
+    [21,'Z',2,'Grab','Right ring finger',1035,191],
+    [13,'L',3,'L trigger','Left pinky',136,240],
+    [7,'R',3,'R trigger','Right index finger',868,134],
+    [9,'LS',3,'Light shield','Right ring finger',1035,107],
+    [10,'MS',3,'Mid shield','Right pinky',1116,155],
+    [42,'MX',4,'Modifier X','Left thumb',405,424],
+    [43,'MY',4,'Modifier Y','Left thumb',476,472],
+    [0,'St',5,'Start','Left pinky',630,217],
+    [1,'D←',5,'D-pad left','Left pinky'],
+    [2,'D↓',5,'D-pad down','Left ring finger'],
+    [3,'D↑',5,'D-pad up','Left middle finger'],
+    [4,'D→',5,'D-pad right','Left index finger']
+  ];
+  const names = ["0,6","0,5","0,4","0,3","0,2","0,1","4,1","4,2","4,3","4,4","4,5","4,6","1,6","1,5","1,4","1,3","1,2","1,1","5,1","5,2","5,3","5,4","5,5","5,6","2,6","2,5","2,4","2,3","2,2","2,1","3,3","2,0","6,0","7,3","6,1","6,2","6,3","6,4","6,5","6,6","3,4","3,2","3,1","3,5","3,0","7,0","7,5","7,1","7,2","7,4"];
+  const output = {"0":"Button 7","1":"Button 8","2":"Button 9","3":"Button 10","4":"Button 11","7":"Button 6 and Z+","8":"Button 3","9":"Z+ at 24/127","10":"Z+ at 47/127","13":"Button 5 and Zr+","14":"X−","15":"Y+","16":"X+","19":"Button 1","20":"Button 2","21":"Button 4","22":"Y−","32":"Xr−","33":"Yr−","42":"X 84 · Y 43","43":"X 43 · Y 84","45":"Yr+","46":"Button 0","47":"Xr+"};
+  const locations = {46:'resting position',47:'beside A'};
+  const indexed = new Map(controls.map(c => [c[0],c]));
+  const caps = [];
+  const attack = 46;
+  let picked = attack;
+  const sizeCase = (node,w,h) => {
+    const plate = node.querySelector('svg');
+    const drawing = plate.querySelector('.km-drawing');
+    const fit = () => {
+      const width = node.getBoundingClientRect().width;
+      if (!width) return;
+      const scale = width / w;
+      plate.setAttribute('viewBox','0 0 ' + width + ' ' + (scale*h));
+      drawing.setAttribute('transform','scale(' + scale + ')');
+      const font = Math.min(17, Math.max(11,scale * (node===kyria ? 44 : 32)));
+      node.style.setProperty('--letter',font+'px');
+    };
+    new ResizeObserver(fit).observe(node);
+    fit();
+    return (pos,x,y,rot,diam) => {
+      const c = indexed.get(pos);
+      const el = make(node,c ? 'button':'span',c ? 'km-cap cursor-interaction' : 'km-cap km-idle');
+      el.style.left = x/w*100 + '%';
+      el.style.top = y/h*100 + '%';
+      el.style.width = diam/w*100 + '%';
+      el.style.height = diam/h*100 + '%';
+      el.style.setProperty('--a', rot + 'deg');
+      el.style.setProperty('--tone',tone(c ? c[2] : 6));
+      const glyph = make(el,'span','km-glyph');
+      glyph.setAttribute('aria-hidden','true');
+      caps.push({el,glyph,pos,c,onKeyboard:node===kyria});
+      if (c) {
+        el.type = 'button';
+        el.setAttribute('aria-label',(node===kyria ? 'Kyria '+names[pos] : 'B0XX '+c[1])+' · '+c[3]);
+        el.addEventListener('click',() => { picked=pos; render(); });
+      } else {
+        el.setAttribute('role','img');
+        el.setAttribute('aria-label',names[pos]+' · spare switch');
+      }
+    };
+  };
+  const key = sizeCase(kyria,1760,628);
+  const arcade = sizeCase(box,1260,645);
+  // The Vial layout uses three staggered rows, then concentric thumb arcs.
+  const addKey = (pos,right,x,y,a=0) => key(pos,30+100*(right?17-x:x),3+100*y,right?-a:a,90);
+  const offsets = [1.5,1.5,1,.75,1,1.125];
+  for (const right of [false,true]) {
+    for (let r=0;r<3;r++) for (let j=0;j<6;j++) {
+      const pos = right ? [11,23,39][r]-j : [0,12,24][r]+j;
+      addKey(pos,right,j+.5,offsets[j]+r);
+    }
+    addKey(right?49:40,right,3,4);
+    const thumb = (pos,angle,radius) => {
+      const t = angle*Math.PI/180;
+      addKey(pos,right,4+radius*Math.sin(t),8.175-radius*Math.cos(t),angle);
+    };
+    [0,15,30,45].forEach((angle,j)=>thumb(right?48-j:41+j,angle,4.175));
+    thumb(right?33:30,30,5.175);
+    thumb(right?32:31,45,5.175);
+  }
+  controls.forEach(([pos,icon,cat,name,finger,x,y])=>{
+    if (x!=null) arcade(pos,x,y,0,77);
+    const option = make(menu,'option','');
+    option.value = String(pos);
+    option.textContent = name;
+  });
+  function render() {
+    for (const {el,glyph,pos,c,onKeyboard} of caps) {
+      const base = onKeyboard && toggle.checked;
+      const label = base ? names[pos] : (c ? c[1] : '');
+      glyph.textContent = label;
+      el.toggleAttribute('data-arrow',label.length===1 && '←↓→↑'.includes(label));
+      el.toggleAttribute('data-fit',label.length>=2);
+      if (c) el.setAttribute('aria-pressed',String(pos===picked));
+    }
+    const [pos,icon,cat,name,finger,x] = indexed.get(picked);
+    const extra = locations[pos] ? ' · '+locations[pos] : '';
+    root.querySelector('.km-info').style.setProperty('--tone',tone(cat));
+    root.querySelector('.km-result').textContent = name+'  ·  ['+names[pos]+']  →  '+output[pos];
+    root.querySelector('.km-meta').textContent = finger+extra;
+    menu.value = String(pos);
+  }
+  menu.addEventListener('change',()=>{picked=Number(menu.value);render()});
+  toggle.addEventListener('change',()=>render());
+  render();
+})();
+</script>
+
+<p><strong>Horizontal reactivation</strong> &nbsp; Hold Left, tap Right, then release Right to restore Left. Either direction can take priority.</p>
+<p>The 26 gray switches stay silent in Gaming Mode. Use the Windows mode switcher to return to typing. This reference runs offline and never reads the keyboard.</p>
+</body></html>

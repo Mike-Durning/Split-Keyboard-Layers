@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": 42,
+  "name": "Example",
+  "positions": {"special": [2,6]},
+  "outputs": {"primary": 3, "jump_alt": 0, "grab": null},
+  "behavior": {"reactivate": false, "press_ms": 3, "mod_x_y": 0},
+  "exceptions": {"1,4": 7}
+}

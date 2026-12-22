@@ -3,6 +3,11 @@
 
 [What is this and what do you mean you have to build it?](https://docs.splitkb.com/product-guides/aurora-series/build-guide/what-is-what)
 
+## Kyria rev3.1 firmware
+
+[**Kyria I · Shared gaming profiles**](firmware/kyria-i/README.md) runs on two wired Elite-Pi controllers. It starts in Keyboard with all eight Vial layers. A Windows switch turns the same keys into a Melee controller with 24 bindings, analog modifiers and horizontal reactivation.
+
+[Firmware and setup](firmware/kyria-i/README.md#downloads) · [Melee controls](firmware/kyria-i/MELEE.md#physical-controls) · [Stock comparison and latency](firmware/kyria-i/COMPARISON.md) · [Build from source](firmware/kyria-i/BUILD.md)
 
 
 ## Putting it Together

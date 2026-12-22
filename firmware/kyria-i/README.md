@@ -1,0 +1,41 @@
+# Kyria I · Shared gaming profiles
+
+**For a wired Splitkb Kyria rev3.1 with two Elite-Pi RP2040 controllers.** Both halves run the same firmware. Either half can host USB. This build disables lighting.
+
+The keyboard starts in **Keyboard** on every power-up. Vial keeps its eight typing layers and encoder assignments. The Windows switch selects **Melee**, the one installed game. Its 24 bindings read physical switches independently of the typing layout. The right Space position becomes A. The other 26 positions stay silent in Melee.
+
+## Downloads
+
+| File | Use |
+|---|---|
+| [**Kyria I firmware for both halves**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-I-BOTH.uf2) | Copy this UF2 to each Elite-Pi separately. |
+| [**Kyria I Mode for Windows**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-I-Mode.exe) | Switch between typing and Melee. The program is unsigned. [Source](recorder/ModeForm.cs) |
+| [Interactive switch map](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/Controls.html) | Save the HTML file and open it locally. [Text version](MELEE.md#physical-controls) |
+| [Dolphin DInput profile](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/Kyria-I.ini) | Optional starting point. Follow the [Dolphin and Slippi instructions](MELEE.md#dolphin-and-slippi) to check the device and axes. |
+
+Check the [SHA-256 hashes](SHA256SUMS.txt) before flashing. In PowerShell, run `Get-FileHash .\Kyria-rev3-ElitePi-I-BOTH.uf2` in the download directory. For this release the hash starts with `8F64D24F`.
+
+## Install on both halves
+
+1. Save the current layout in Vial. Back up both USB orientations if they have different settings. Close Vial.
+2. **Unplug USB before connecting or disconnecting the split cable.** Separate the halves while unpowered. See [Splitkb's cable precautions](https://docs.splitkb.com/troubleshooting/one-half).
+3. Hold **BOOT** on one Elite-Pi while connecting USB, then release it. Copy the Kyria I UF2 to **RPI-RP2**. Wait for the drive to disappear and the controller to restart. Unplug USB. Repeat on the other half using the same UF2. [Elite-Pi flashing guide](https://docs.splitkb.com/product-guides/elite-pi/flashing)
+4. With USB disconnected, reconnect the split cable. Plug USB into one half. Check typing on each side, Vial layers, encoders and both displays. Keep the halves on matching firmware.
+
+## Switch modes
+
+Close Vial, release all keys and open **Kyria-I-Mode.exe** with the mouse. Select **Gaming Controller · Melee** and wait for both halves to confirm. The USB-side OLED should show Melee. **Check mode** reads the selection. Closing the program keeps that choice until the next power cycle.
+
+Select **Keyboard** with the mouse to type again. If the app is unavailable, leave the split cable in place and reconnect USB with the keys released. The selection is temporary. No keyboard shortcut or extra typing layer is required.
+
+See [all 24 assignments](MELEE.md) for the analog modifiers, shield pressures and horizontal reactivation. For local movement, connect USB to the left. The right thumb then crosses the split link.
+
+## Restore the original firmware
+
+The [original Vial Full UF2](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-Stock.uf2) restores the stock keyboard and its lighting driver. Check that the board is suitable for that driver, especially after LED removal. Use the installation steps above with the stock file on **both** controllers. It has no Melee mode. Retain your Vial backup in case you need to restore the layout.
+
+## Results and development
+
+- [Stock comparison and measured latency](COMPARISON.md) separates switch filtering in emulation from physical Melee results.
+- [Shared profile guide](PROFILES.md) explains the [master](profiles/master.json), [Melee overrides](profiles/games/melee.json) and [resolved controls](Resolved.md).
+- [Architecture](ARCHITECTURE.md) and [build instructions](BUILD.md) cover the firmware overlay, matched Windows software, pinned dependencies and tests. Source additions are [GPL-2.0-or-later](COPYING.md). Upstream components retain their respective licenses.
