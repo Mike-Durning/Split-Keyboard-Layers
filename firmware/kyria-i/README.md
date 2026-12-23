@@ -1,14 +1,16 @@
-# Kyria I · Shared gaming profiles
+# Kyria I · Custom firmware by [Mike-Durning](https://github.com/Mike-Durning)
 
-**For a wired Splitkb Kyria rev3.1 with two Elite-Pi RP2040 controllers.** Both halves run the same firmware. Either half can host USB. This build disables lighting.
+**Kyria I is the firmware I built and installed on both halves of my wired splitkb Kyria rev3.1.** I started with splitkb’s Vial Full configuration on Vial-QMK, then changed how the keyboard scans keys, filters switch bounce, communicates between halves and drives the OLEDs. I also added a USB gamepad and timing tools. [See the changes in source](COMPARISON.md#what-i-changed).
 
-The keyboard starts in **Keyboard** on every power-up. Vial keeps its eight typing layers and encoder assignments. The Windows switch selects **Melee**, the one installed game. Its 24 bindings read physical switches independently of the typing layout. The right Space position becomes A. The other 26 positions stay silent in Melee.
+**The two UF2 files are separate firmware builds.** Use `Kyria-rev3-ElitePi-I-BOTH.uf2` on both Elite-Pi RP2040 controllers for my setup. The [original splitkb Vial Full image](#restore-the-original-firmware) is here for comparison and rollback. The builds use different split protocols, so keep both halves on the same image. Either half can host USB.
+
+Kyria I starts in **Keyboard** on every power-up. Vial keeps its eight typing layers and encoder assignments. RGB lighting is disabled. The Windows app selects **Melee**, the one game profile included in Kyria I. Its 24 bindings read physical switches independently of the typing layout. The right Space position becomes A. The other 26 positions stay silent in Melee.
 
 ## Downloads
 
 | File | Use |
 |---|---|
-| [**Kyria I firmware for both halves**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-I-BOTH.uf2) | Copy this UF2 to each Elite-Pi separately. |
+| [**Kyria I · custom firmware**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-I-BOTH.uf2) | Copy this UF2 to each Elite-Pi separately. |
 | [**Kyria I Mode for Windows**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-I-Mode.exe) | Switch between typing and Melee. The program is unsigned. [Source](recorder/ModeForm.cs) |
 | [Interactive switch map](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/Controls.html) | Save the HTML file and open it locally. [Text version](MELEE.md#physical-controls) |
 | [Dolphin DInput profile](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/Kyria-I.ini) | Optional starting point. Follow the [Dolphin and Slippi instructions](MELEE.md#dolphin-and-slippi) to check the device and axes. |
@@ -32,7 +34,7 @@ See [all 24 assignments](MELEE.md) for the analog modifiers, shield pressures an
 
 ## Restore the original firmware
 
-The [original Vial Full UF2](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-Stock.uf2) restores the stock keyboard and its lighting driver. Check that the board is suitable for that driver, especially after LED removal. Use the installation steps above with the stock file on **both** controllers. It has no Melee mode. Retain your Vial backup in case you need to restore the layout.
+The [original splitkb Vial Full UF2](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-Stock.uf2) (`Kyria-rev3-ElitePi-Stock.uf2`) restores the stock keyboard and its lighting driver. Check that the board is suitable for that driver, especially after LED removal. Use the installation steps above with the stock file on **both** controllers. It has no Melee mode. Retain your Vial backup in case you need to restore the layout.
 
 ## Performance compared with stock
 

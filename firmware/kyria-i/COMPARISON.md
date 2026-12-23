@@ -1,10 +1,30 @@
 # Original Vial Full vs Kyria I
 
-Kyria I accepts a clean press on its first sample. **The original firmware waited 4.125–5.000 ms after that sample** in a controlled replay. A second key could extend the wait for the first one. Kyria I filters each key independently.
+**I run Kyria I on both halves of my keyboard.** I built it independently on top of splitkb’s original Vial Full configuration and Vial-QMK. I keep the stock firmware here so I can reproduce the comparison or restore the keyboard.
 
-The test runs the original and updated UF2 code in an ARM emulator. The hardware results below come from a separate session. There is no matched stock measurement from switch contact to Windows, so these results cannot establish a total latency reduction or a speedup factor.
+| Firmware | Published file | Build output | SHA-256 prefix |
+|---|---|---|---|
+| **Kyria I · my build** | [`Kyria-rev3-ElitePi-I-BOTH.uf2`](README.md#downloads) | `candidate.uf2` | `8f64d24fa78b` |
+| **Vial Full · splitkb stock** | [`Kyria-rev3-ElitePi-Stock.uf2`](README.md#restore-the-original-firmware) | `reference.uf2` | `c3636655a564` |
+
+Both builds use [the same pinned source revisions](BUILD.md#inputs). The [build script](build.sh) first reproduces stock Vial Full and checks its [full SHA-256 hash](SHA256SUMS.txt). It then [applies this repository’s code](stage/integrate.py) to a disposable copy of that source and builds Kyria I. This keeps the upstream versions fixed while comparing the firmware changes.
+
+## What I changed
+
+| Area | Original splitkb Vial Full | Kyria I |
+|---|---|---|
+| Key scanning | Core 0 reads the switches in the same loop that services the split link and peripherals. | I [start Core 1](board/startup.c) on each half. Its [scanner](scan/scanner.c) reads the local switches every 125 µs and queues changes for [Core 0](board/qmk.c). |
+| Switch bounce | QMK’s global filter (`sym_defer_g`) waits for the matrix to settle. Another key can restart the wait. | [Each key has its own filter](scan/edges.c). A clean press registers on its first sample, followed by a 5 ms lockout on that key. Keyboard waits for a stable release. Melee accepts either edge immediately outside the lockout. |
+| Split cable | QMK waits for a serial transaction in the foreground. | The [new protocol](split/link.c) queues changes, [checks packets](split/packet.c) and [acknowledges each update](split/reliable.c). It negotiates 921,600 baud at startup and falls back to 230,400 if the link drops. |
+| OLEDs | Display transfers use blocking I²C writes. | [Queued I²C writes](display/i2c.c) send small blocks. The [USB-side OLED](display/screen.c) keeps the typing display and shows the game name in controller mode. |
+| Lighting | Vial controls RGB lighting. | I [disabled RGB and cleared nine default lighting bindings](stage/integrate.py) on layer 6. Saved lighting assignments stay in storage and do nothing when pressed. |
+| Keyboard and gamepad | The stock image provides Vial typing layers and encoder mappings. | I kept those and added [optional N-key rollover](stage/hooks.py) and a [USB gamepad](stage/melee.py). The [Windows app](recorder/ModeForm.cs) switches modes without editing Vial. |
+| Game profiles | No physical gamepad profile. | A [shared profile](profiles/master.json) defines the controls. The [Melee profile](profiles/games/melee.json) uses 24 switches, analog modifiers and horizontal reactivation. [Keyboard and Melee](README.md#switch-modes) run inside the same Kyria I image. |
+| Diagnostics | The stock UF2 has no Kyria I timing recorder. The stock scan results below required a separate diagnostic build. | [Firmware counters](metrics/) and [Windows timing tools](timing/) separate scan, split, USB and host delays. [Measurement definitions](MEASUREMENTS.md) describe each timestamp. |
 
 ## Matched firmware replay
+
+Kyria I accepts a clean press on its first sample. **Stock Vial Full waited 4.125–5.000 ms after that sample** in the ARM emulator. The hardware results below come from separate sessions. Without a matched stock measurement from switch contact to Windows, the total latency improvement remains unknown.
 
 The [test](tests/stock_comparison.py) checks [both file hashes](SHA256SUMS.txt) and calls the stock `debounce` and Kyria I `qualify` routines. Both receive identical samples every 125 µs. Eight starting phases, spaced 125 µs apart, cover the stock millisecond timer. This equal sampling rate isolates the filters. It does not assume the stock board scans at 8 kHz.
 
@@ -21,10 +41,12 @@ The clean press averaged **4.5625 ms** of stock filtering over the eight phases.
 ## Typing and compatibility
 
 - **128 keyboard report batches matched byte for byte.** The replay used temporary letter assignments in emulated memory to press and release 50 positions, then compared 28 batches with multiple keys, Ctrl and Shift. Each half was tested as the USB side. The report test starts from qualified rows and stops before USB hardware.
-- The [binary audit](tests/verify.py) checked the same Vial ID, eight layers, encoder defaults, keyboard report and 34 storage and layout parameters. Nine stock lighting defaults were cleared. All other default bindings matched.
-- The keyboard endpoint retains its 1 ms interval. Kyria I adds a joystick and NKRO on the shared interface. Stock cannot run the Melee test directly.
+- The [binary audit](tests/verify.py) confirmed the same Vial ID, eight layers, encoder defaults, keyboard report and 34 storage and layout parameters. All default bindings matched apart from the nine RGB controls. The [build checks the Vial storage layout](stage/schema.py) before linking Kyria I.
+- Both builds keep the 1 ms USB keyboard polling interval. The 8,000 Hz rate below describes local key scanning on each half. Kyria I adds a joystick and N-key rollover on the shared USB interface.
 
 ## On the keyboard
+
+After I installed Kyria I, the [Windows recorder](recorder/Protocol.cs) verified the [Kyria I profile signature](gaming/catalog.h) on **both halves**. With USB on the left, all 448 Vial keymap slots matched my pre-flash backup. This check covered the saved layout at installation time.
 
 ### How the two cores are used
 

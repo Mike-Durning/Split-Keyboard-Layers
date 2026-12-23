@@ -1,17 +1,26 @@
-# Split-Keyboard-Layers
-[Kyria - Kit with PCB](https://splitkb.com/products/kyria-rev3)
+# Kyria I · Custom firmware for the splitkb Kyria rev3.1
 
-[What is this and what do you mean you have to build it?](https://docs.splitkb.com/product-guides/aurora-series/build-guide/what-is-what)
+**I created Kyria I and run it on both halves of my [Kyria rev3.1](https://splitkb.com/products/kyria-rev3).** I develop it independently of splitkb. Both firmware images use [the same versions of Vial-QMK and splitkb’s Vial Full keymap](firmware/kyria-i/BUILD.md#inputs). The differences come from [the code I added in this repository](firmware/kyria-i/COMPARISON.md#what-i-changed).
 
-## Kyria rev3.1 firmware
+| Firmware | UF2 file | How I use it |
+|---|---|---|
+| **[Kyria I · my custom build](firmware/kyria-i/README.md#downloads)** | `Kyria-rev3-ElitePi-I-BOTH.uf2` | **Installed on both Elite-Pi controllers** |
+| [Vial Full · splitkb’s original firmware](firmware/kyria-i/README.md#restore-the-original-firmware) | `Kyria-rev3-ElitePi-Stock.uf2` | Comparison and rollback only |
 
-[**Kyria I · Shared gaming profiles**](firmware/kyria-i/README.md) runs on two wired Elite-Pi controllers. It starts in Keyboard with all eight Vial layers. A Windows switch turns the same keys into a Melee controller with 24 bindings, analog modifiers and horizontal reactivation.
+**Keyboard** and **Melee** are two modes inside Kyria I. It boots in Keyboard with all eight Vial layers and both encoders. I use the Windows app to switch to Melee without reflashing or editing my typing layout. The same right thumb key can type Space in Keyboard and act as the A button in Melee.
 
-[Firmware and setup](firmware/kyria-i/README.md#downloads) · [Melee controls](firmware/kyria-i/MELEE.md#physical-controls) · [Stock comparison and latency](firmware/kyria-i/COMPARISON.md) · [Build from source](firmware/kyria-i/BUILD.md)
+[Firmware and setup](firmware/kyria-i/README.md) · [Melee controls](firmware/kyria-i/MELEE.md#physical-controls) · [Source changes and measurements](firmware/kyria-i/COMPARISON.md) · [Build from source](firmware/kyria-i/BUILD.md)
+
+## What I changed
+
+- **Key scanning.** I moved scanning and debounce to the second RP2040 core on each half. Each key now has its own bounce filter, so a second press on another key can’t restart the first key’s debounce timer.
+- **Split cable and displays.** I replaced the blocking exchange between halves with a protocol that queues and acknowledges changes. OLED writes run in small batches. I disabled RGB lighting and kept the existing Vial settings format.
+- **Controller support.** I added a USB gamepad and a shared profile system. The Melee profile maps 24 physical switches and includes analog modifiers. If I hold left, press right and then release right, the controller immediately returns to left.
+- **Timing.** I added firmware counters and Windows tools to measure scanning, split communication and USB delivery separately.
 
 ### Original Vial Full vs Kyria I
 
-The original firmware used **one of the two RP2040 cores on each half**. Core 0 scanned the keys and handled communication between halves, lighting and displays. The next scan had to wait for that work to finish. In the rapid-input test, [split communication took 64% of the USB half’s loop time](firmware/kyria-i/COMPARISON.md#how-the-two-cores-are-used).
+The original Vial Full build used **one of the two RP2040 cores on each half**. Core 0 scanned the keys and handled communication between halves, lighting and displays. The next scan had to wait for that work to finish. In the rapid-input test, [split communication took 64% of the USB half’s loop time](firmware/kyria-i/COMPARISON.md#how-the-two-cores-are-used).
 
 **Kyria I uses both cores on each half.** Core 1 scans the keys every 125 µs, filters switch bounce and queues changes. Core 0 handles QMK, the split link, the displays and USB. Both halves reached 8,000 scans/s without overclocking or changing the 1 ms USB keyboard polling interval.
 
@@ -39,11 +48,14 @@ In a [replay of the two firmware images](firmware/kyria-i/COMPARISON.md#matched-
 The [Windows measurements](firmware/kyria-i/COMPARISON.md#kyria-i-melee-with-usb-on-the-left) cover 20 taps per hand in Melee on the High performance power plan. Timing starts at the end of the scan that detected the input and ends when the recorder updates. Right-hand inputs traveled over the split cable. Left presses averaged **0.736 ms** excluding the first press. Stock had no equivalent recording, so the total latency improvement remains unmeasured.
 
 ## Putting it Together
+
+[Kyria kit and PCB](https://splitkb.com/products/kyria-rev3) · [What goes into building a split keyboard?](https://docs.splitkb.com/product-guides/aurora-series/build-guide/what-is-what)
+
 1. Soldering for the first time
 2. 48 Gateron Ink V2 Black Silent Switches + PBT Caps & 2 tactile encoder switches + N/A Encoder knob (Yet to buy encoder knob... still deciding)
 3. Learning a whole new KB Layout - [Cool KB Layout statistics](https://cyanophage.github.io/#handsdown-promethium)
-4. Programmable Backlight & Underglow All hand soldered
-5. 2 OLED screens (128x64 pixels for each KB side) - shows layers/wpm/ect
+4. I hand-soldered the backlight and underglow for the original build. Kyria I disables RGB lighting.
+5. Two 128 × 64 OLEDs. The USB side shows layer and lock status in Keyboard or the game name in Melee. The other side keeps the logo.
 6. Smaller pieces/screws/tinted glass/case + puck (puck for future tenting)/ect
 
 ## Benefits of Split KB - Why it might be worth changing layouts? WASD is inefficient in comparison to latest layout research
