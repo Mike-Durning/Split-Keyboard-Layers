@@ -1,22 +1,24 @@
-# Kyria I · Custom firmware for the splitkb Kyria rev3.1
+# Kyria I · Optimizing splitkb’s Vial Full firmware
 
-**I created Kyria I and run it on both halves of my [Kyria rev3.1](https://splitkb.com/products/kyria-rev3).** I develop it independently of splitkb. Both firmware images use [the same versions of Vial-QMK and splitkb’s Vial Full keymap](firmware/kyria-i/BUILD.md#inputs). The differences come from [the code I added in this repository](firmware/kyria-i/COMPARISON.md#what-i-changed).
+We started with [splitkb’s original Vial Full firmware](https://github.com/splitkb/qmk_userspace/tree/363a2f5afb7ae6034d8ed99bc29e15b988c059ff/keyboards/splitkb/kyria/rev3/keymaps/vial_full) for the [Kyria rev3.1](https://splitkb.com/products/kyria-rev3) and built on it to optimize key scanning, debounce and communication between halves. **Kyria I is the name we use for the modified build running on both halves of this keyboard.**
 
-| Firmware | UF2 file | How I use it |
+| Firmware | UF2 file | Use |
 |---|---|---|
-| **[Kyria I · my custom build](firmware/kyria-i/README.md#downloads)** | `Kyria-rev3-ElitePi-I-BOTH.uf2` | **Installed on both Elite-Pi controllers** |
+| **[Kyria I · optimized Vial Full build](firmware/kyria-i/README.md#downloads)** | `Kyria-rev3-ElitePi-I-BOTH.uf2` | **Installed on both Elite-Pi controllers** |
 | [Vial Full · splitkb’s original firmware](firmware/kyria-i/README.md#restore-the-original-firmware) | `Kyria-rev3-ElitePi-Stock.uf2` | Comparison and rollback only |
 
-**Keyboard** and **Melee** are two modes inside Kyria I. It boots in Keyboard with all eight Vial layers and both encoders. I use the Windows app to switch to Melee without reflashing or editing my typing layout. The same right thumb key can type Space in Keyboard and act as the A button in Melee.
+Both builds start from [the same Vial-QMK revision and splitkb keymap](firmware/kyria-i/BUILD.md#inputs). QMK still handles layers, tap-hold keys, combos and macros. We kept all eight Vial layers, both encoder mappings and the saved settings format. [See how much of the firmware changed](firmware/kyria-i/COMPARISON.md#how-much-of-the-firmware-changed).
 
-[Firmware and setup](firmware/kyria-i/README.md) · [Melee controls](firmware/kyria-i/MELEE.md#physical-controls) · [Source changes and measurements](firmware/kyria-i/COMPARISON.md) · [Build from source](firmware/kyria-i/BUILD.md)
+[Firmware and setup](firmware/kyria-i/README.md) · [Melee controls](firmware/kyria-i/MELEE.md#physical-controls) · [Changes and measurements](firmware/kyria-i/COMPARISON.md#what-changed) · [Build from source](firmware/kyria-i/BUILD.md)
 
-## What I changed
+## What changed
 
-- **Key scanning.** I moved scanning and debounce to the second RP2040 core on each half. Each key now has its own bounce filter, so a second press on another key can’t restart the first key’s debounce timer.
-- **Split cable and displays.** I replaced the blocking exchange between halves with a protocol that queues and acknowledges changes. OLED writes run in small batches. I disabled RGB lighting and kept the existing Vial settings format.
-- **Controller support.** I added a USB gamepad and a shared profile system. The Melee profile maps 24 physical switches and includes analog modifiers. If I hold left, press right and then release right, the controller immediately returns to left.
-- **Timing.** I added firmware counters and Windows tools to measure scanning, split communication and USB delivery separately.
+- **Key scanning.** We moved scanning and debounce to the second RP2040 core on each half. Each switch has its own filter, so pressing another key can’t restart the first key’s debounce timer.
+- **Split cable and displays.** The halves now queue and acknowledge changes. OLED writes run in small batches. RGB lighting is disabled.
+- **Controller support.** We used QMK’s USB joystick support to add a Melee profile with 24 bindings, analog modifiers and horizontal reactivation.
+- **Timing.** Firmware counters and Windows tools measure scanning, split communication and USB delivery separately.
+
+**Keyboard** and **Melee** are modes within Kyria I. The keyboard boots in Keyboard mode. The Windows app switches to Melee without reflashing or editing the typing layout. The same right thumb key can type Space in Keyboard and act as the A button in Melee.
 
 ### Original Vial Full vs Kyria I
 

@@ -1,8 +1,8 @@
-# Kyria I · Custom firmware by [Mike-Durning](https://github.com/Mike-Durning)
+# Kyria I · Optimized build of splitkb’s Vial Full firmware
 
-**Kyria I is the firmware I built and installed on both halves of my wired splitkb Kyria rev3.1.** I started with splitkb’s Vial Full configuration on Vial-QMK, then changed how the keyboard scans keys, filters switch bounce, communicates between halves and drives the OLEDs. I also added a USB gamepad and timing tools. [See the changes in source](COMPARISON.md#what-i-changed).
+We built on [splitkb’s Vial Full configuration and Vial-QMK](BUILD.md#inputs) for the wired Kyria rev3.1. **Both halves of this keyboard run the modified build, Kyria I.** It keeps the original typing layers and settings format while changing how the keyboard scans switches, filters bounce, exchanges key presses and updates the OLEDs. [See what we reused and changed](COMPARISON.md#how-much-of-the-firmware-changed).
 
-**The two UF2 files are separate firmware builds.** Use `Kyria-rev3-ElitePi-I-BOTH.uf2` on both Elite-Pi RP2040 controllers for my setup. The [original splitkb Vial Full image](#restore-the-original-firmware) is here for comparison and rollback. The builds use different split protocols, so keep both halves on the same image. Either half can host USB.
+**The two UF2 files are separate firmware builds.** Use `Kyria-rev3-ElitePi-I-BOTH.uf2` on both Elite-Pi RP2040 controllers to match this setup. The [original splitkb Vial Full image](#restore-the-original-firmware) is here for comparison and rollback. The builds use different split protocols, so keep both halves on the same image. Either half can host USB.
 
 Kyria I starts in **Keyboard** on every power-up. Vial keeps its eight typing layers and encoder assignments. RGB lighting is disabled. The Windows app selects **Melee**, the one game profile included in Kyria I. Its 24 bindings read physical switches independently of the typing layout. The right Space position becomes A. The other 26 positions stay silent in Melee.
 
@@ -10,7 +10,7 @@ Kyria I starts in **Keyboard** on every power-up. Vial keeps its eight typing la
 
 | File | Use |
 |---|---|
-| [**Kyria I · custom firmware**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-I-BOTH.uf2) | Copy this UF2 to each Elite-Pi separately. |
+| [**Kyria I · optimized Vial Full build**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-rev3-ElitePi-I-BOTH.uf2) | Copy this UF2 to each Elite-Pi separately. |
 | [**Kyria I Mode for Windows**](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/downloads/Kyria-I-Mode.exe) | Switch between typing and Melee. The program is unsigned. [Source](recorder/ModeForm.cs) |
 | [Interactive switch map](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/Controls.html) | Save the HTML file and open it locally. [Text version](MELEE.md#physical-controls) |
 | [Dolphin DInput profile](https://github.com/Mike-Durning/Split-Keyboard-Layers/raw/refs/heads/main/firmware/kyria-i/Kyria-I.ini) | Optional starting point. Follow the [Dolphin and Slippi instructions](MELEE.md#dolphin-and-slippi) to check the device and axes. |

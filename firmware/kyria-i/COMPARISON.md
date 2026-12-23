@@ -1,24 +1,53 @@
 # Original Vial Full vs Kyria I
 
-**I run Kyria I on both halves of my keyboard.** I built it independently on top of splitkb’s original Vial Full configuration and Vial-QMK. I keep the stock firmware here so I can reproduce the comparison or restore the keyboard.
+We started with **splitkb’s original Vial Full firmware** and optimized how it handles input on the Kyria rev3.1. Both halves run the modified build, **Kyria I**. We keep the original image for comparison and rollback.
 
 | Firmware | Published file | Build output | SHA-256 prefix |
 |---|---|---|---|
-| **Kyria I · my build** | [`Kyria-rev3-ElitePi-I-BOTH.uf2`](README.md#downloads) | `candidate.uf2` | `8f64d24fa78b` |
+| **Kyria I · optimized Vial Full** | [`Kyria-rev3-ElitePi-I-BOTH.uf2`](README.md#downloads) | `candidate.uf2` | `8f64d24fa78b` |
 | **Vial Full · splitkb stock** | [`Kyria-rev3-ElitePi-Stock.uf2`](README.md#restore-the-original-firmware) | `reference.uf2` | `c3636655a564` |
 
 Both builds use [the same pinned source revisions](BUILD.md#inputs). The [build script](build.sh) first reproduces stock Vial Full and checks its [full SHA-256 hash](SHA256SUMS.txt). It then [applies this repository’s code](stage/integrate.py) to a disposable copy of that source and builds Kyria I. This keeps the upstream versions fixed while comparing the firmware changes.
 
-## What I changed
+## How much of the firmware changed?
+
+**Most of the firmware still comes from the original software stack.** We kept splitkb’s Kyria configuration and Vial Full keymap as the starting point. Vial-QMK still handles typing, layers, macros, remapping and settings. The build also uses ChibiOS and the Pico SDK. Our changes focus on the path from a switch press to a USB report.
+
+The modules added for Kyria I occupy **19,267 of the 78,620 bytes (24.5%)** in the firmware image. An exact authorship percentage is harder to establish because some changes compile alongside the original QMK code.
+
+| Where the linked code and data came from | Bytes | Share |
+|---|---:|---:|
+| Kyria I modules for scanning, board integration, split communication, displays, controller input and timing | 19,267 | 24.5% |
+| Upstream C files with project edits and the keymap object, including both original and modified code and data | 15,253 | 19.4% |
+| Other upstream and build-generated objects, libraries and compiler support | 43,080 | 54.8% |
+| Shared strings, linker stubs and alignment padding | 1,020 | 1.3% |
+| **Total** | **78,620** | **100%** |
+
+### Source files
+
+- **Reused files.** Of the 206 C and assembly files compiled for Kyria I, 182 also appear in the stock build. Some contain edits. The stock build compiled 199 files, including 17 omitted from Kyria I.
+- **Added modules.** The 24 additional C files include one generated game catalog. Excluding the generated catalog and its header leaves 23 C files and 20 headers with **2,476 lines** of nonblank, non-comment code. This count excludes tests, Windows software and build scripts.
+- **Edits to existing files.** Across the 16 upstream C files we edited, **7,837 original lines remain unchanged**. The [integration scripts](stage/) add 154 lines and remove 31. The additions include 34 [generated checks](stage/schema.py) that protect the Vial settings layout. The build also changes the board configuration and clears nine default RGB bindings.
+
+<details>
+<summary>How to check the counts for these two UF2 files</summary>
+
+Follow [the pinned build](BUILD.md#build-the-images-and-replay-the-test) and check both UF2 hashes. Compare the unique `Compiling` and `Assembling` paths in `reference.log` and `candidate.log`. Count C and header lines in `board`, `scan`, `split`, `display`, `gaming` and `metrics`, excluding `gaming/catalog.c` and `gaming/catalog.h`. For the upstream edits, compare the C files before and after [integration](stage/integrate.py) with `git diff --no-index --numstat`. The diff counts physical lines, including comments.
+
+The byte counts use the linked sections in `candidate.map` and `candidate.elf` that supply flash contents for `candidate.uf2`. Sum `.boot2`, `.vectors`, `.text`, `.rodata` and the flash copy of `.data` once each. Exclude uninitialized RAM, UF2 packaging and trailing padding. Group `kyria_custom/` objects together, including the generated catalog. Group the 16 edited upstream objects with `quantum/keymap_introspection.o`. Count merged string storage once, separately from the contributing files. The original Vial Full image occupies 81,868 bytes by the same measure.
+
+</details>
+
+## What changed
 
 | Area | Original splitkb Vial Full | Kyria I |
 |---|---|---|
-| Key scanning | Core 0 reads the switches in the same loop that services the split link and peripherals. | I [start Core 1](board/startup.c) on each half. Its [scanner](scan/scanner.c) reads the local switches every 125 µs and queues changes for [Core 0](board/qmk.c). |
+| Key scanning | Core 0 reads the switches in the same loop that services the split link and peripherals. | [Core 1 starts](board/startup.c) on each half. Its [scanner](scan/scanner.c) reads the local switches every 125 µs and queues changes for [Core 0](board/qmk.c). |
 | Switch bounce | QMK’s global filter (`sym_defer_g`) waits for the matrix to settle. Another key can restart the wait. | [Each key has its own filter](scan/edges.c). A clean press registers on its first sample, followed by a 5 ms lockout on that key. Keyboard waits for a stable release. Melee accepts either edge immediately outside the lockout. |
 | Split cable | QMK waits for a serial transaction in the foreground. | The [new protocol](split/link.c) queues changes, [checks packets](split/packet.c) and [acknowledges each update](split/reliable.c). It negotiates 921,600 baud at startup and falls back to 230,400 if the link drops. |
 | OLEDs | Display transfers use blocking I²C writes. | [Queued I²C writes](display/i2c.c) send small blocks. The [USB-side OLED](display/screen.c) keeps the typing display and shows the game name in controller mode. |
-| Lighting | Vial controls RGB lighting. | I [disabled RGB and cleared nine default lighting bindings](stage/integrate.py) on layer 6. Saved lighting assignments stay in storage and do nothing when pressed. |
-| Keyboard and gamepad | The stock image provides Vial typing layers and encoder mappings. | I kept those and added [optional N-key rollover](stage/hooks.py) and a [USB gamepad](stage/melee.py). The [Windows app](recorder/ModeForm.cs) switches modes without editing Vial. |
+| Lighting | Vial controls RGB lighting. | The build [disables RGB and clears nine default lighting bindings](stage/integrate.py) on layer 6. Saved lighting assignments stay in storage and do nothing when pressed. |
+| Keyboard and gamepad | The stock image provides Vial typing layers and encoder mappings. | We kept those and enabled QMK’s [optional N-key rollover](stage/hooks.py) and [USB joystick support](stage/melee.py). The [Windows app](recorder/ModeForm.cs) switches modes without editing Vial. |
 | Game profiles | No physical gamepad profile. | A [shared profile](profiles/master.json) defines the controls. The [Melee profile](profiles/games/melee.json) uses 24 switches, analog modifiers and horizontal reactivation. [Keyboard and Melee](README.md#switch-modes) run inside the same Kyria I image. |
 | Diagnostics | The stock UF2 has no Kyria I timing recorder. The stock scan results below required a separate diagnostic build. | [Firmware counters](metrics/) and [Windows timing tools](timing/) separate scan, split, USB and host delays. [Measurement definitions](MEASUREMENTS.md) describe each timestamp. |
 
@@ -46,7 +75,7 @@ The clean press averaged **4.5625 ms** of stock filtering over the eight phases.
 
 ## On the keyboard
 
-After I installed Kyria I, the [Windows recorder](recorder/Protocol.cs) verified the [Kyria I profile signature](gaming/catalog.h) on **both halves**. With USB on the left, all 448 Vial keymap slots matched my pre-flash backup. This check covered the saved layout at installation time.
+After installation, the [Windows recorder](recorder/Protocol.cs) verified the [Kyria I profile signature](gaming/catalog.h) on **both halves**. With USB on the left, all 448 Vial keymap slots matched the pre-flash backup. This check covered the saved layout at installation time.
 
 ### How the two cores are used
 
